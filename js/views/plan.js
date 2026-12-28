@@ -2,7 +2,7 @@ import { h, href, refresh, toast, pageHead, plural, hours } from '../ui.js';
 import { getState, update } from '../store.js';
 import { today, mondayOf, addDays, formatWeek, formatDate, diffDays, DAY_NAMES } from '../dates.js';
 import { BRANCHES, BRANCH_LABEL, generateWeek, overdueBlocks, readjust, closeWeek, creditListening, balance, streak } from '../planner.js';
-import { TOPIC_LABEL } from '../content.js';
+import { TOPIC_LABEL, lessonById, lessonMinutes } from '../content.js';
 import { exportBackup, importBackup } from '../widgets.js';
 
 const ORDER = ['vocab', 'listening', 'reading', 'speaking', 'writing'];
@@ -35,6 +35,7 @@ function blockCard(b, plan, live) {
   return h('article', { class: `block ${b.status}` },
     h('strong', null, BRANCH_LABEL[b.branch]),
     h('span', { class: 'muted' }, `${TOPIC_LABEL[b.topic]} · ${b.minutes} min${partial}`),
+    live && b.status === 'pending' && lessonById(b.lesson) && h('a', { class: 'block-lesson', href: href('teoria', { id: b.lesson, block: b.id }) }, `${getState().theory[b.lesson] ? '✓ ' : ''}Teoría: ${lessonById(b.lesson).title}`),
     live && b.status !== 'trimmed' && b.doneBy !== 'log'
       ? h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: b.status === 'done', onchange: (e) => toggle(plan.week, b.id, e.target.checked) }), state)
       : h('span', { class: 'hint' }, b.doneBy === 'log' ? 'Hecho (registro de listening)' : state),
@@ -42,6 +43,21 @@ function blockCard(b, plan, live) {
       class: 'btn primary small', href: href(b.branch, { cat: b.topic, block: b.id, min: b.minutes }),
       'aria-label': `Empezar ${BRANCH_LABEL[b.branch]}, ${TOPIC_LABEL[b.topic]}`,
     }, 'Empezar'));
+}
+
+/** Teoría de los bloques pendientes de hoy o, si hoy no hay, del siguiente día con tareas. */
+function theoryPanel(plan) {
+  const open = plan.blocks.filter((b) => b.status === 'pending' && lessonById(b.lesson) && addDays(plan.week, b.day) >= today());
+  if (!open.length) return '';
+  const day = Math.min(...open.map((b) => b.day));
+  const isToday = addDays(plan.week, day) === today();
+  return h('section', { class: 'panel' }, h('h2', null, isToday ? 'Teoría de hoy' : `Teoría del ${DAY_NAMES[day]}`),
+    h('p', { class: 'muted' }, 'Los conceptos que vas a practicar en cada bloque. Léelos antes de empezar.'),
+    h('ul', { class: 'lesson-list' }, open.filter((b) => b.day === day).sort((a, b) => ORDER.indexOf(a.branch) - ORDER.indexOf(b.branch)).map((b) => {
+      const l = lessonById(b.lesson);
+      return h('li', null, h('a', { href: href('teoria', { id: l.id, block: b.id }) }, l.title),
+        h('span', { class: 'hint' }, `${BRANCH_LABEL[b.branch]} · ${getState().theory[l.id] ? 'leída' : `${lessonMinutes(l)} min`}`));
+    })));
 }
 
 function balancePanel(plan) {
@@ -108,6 +124,7 @@ export default function planView() {
       h('div', null, h('dt', null, 'Bloques'), h('dd', null, `${active.filter((b) => b.status === 'done').length} de ${active.length}`)),
       h('div', null, h('dt', null, 'Racha'), h('dd', null, plural(days, 'día', 'días')))),
 
+    live && theoryPanel(plan),
     plan.blocks.length === 0
       ? h('section', { class: 'panel' }, h('h2', null, 'Esta semana ya no quedan días de estudio'),
         h('p', null, `Tu primer plan completo empieza el lunes ${formatDate(next, { day: 'numeric', month: 'long' })}. Mientras tanto puedes practicar libremente en cualquier sección.`),

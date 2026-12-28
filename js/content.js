@@ -1,6 +1,7 @@
 // Carga el banco de content/*.json, avisa de errores de edición y lo combina con lo que añade el usuario.
 import { getState } from './store.js';
 import { splitCloze } from './srs.js';
+import { BRANCHES } from './planner.js';
 
 export const TOPIC_LABEL = {
   futbol: 'Fútbol / Negocio', cotidiano: 'Cotidiano', exigente: 'Exigente', general: 'General',
@@ -10,7 +11,7 @@ export const CARD_TYPES = ['phrasal verb', 'collocation', 'expresión', 'conecto
 export const REGISTERS = ['informal', 'neutro', 'formal'];
 export const CARD_TOPICS = ['futbol', 'cotidiano', 'exigente'];
 
-export const bank = { cards: [], readings: [], genericObjections: [], speaking: [], writing: [], config: null, prompts: null };
+export const bank = { cards: [], readings: [], genericObjections: [], speaking: [], writing: [], theory: [], resources: [], missions: [], config: null, prompts: null };
 export const problems = [];
 
 async function read(name) {
@@ -40,9 +41,9 @@ export function cardProblem(c) {
 }
 
 export async function loadContent() {
-  const names = ['flashcards', 'readings', 'speaking', 'writing', 'config', 'claude-prompts'];
+  const names = ['flashcards', 'readings', 'speaking', 'writing', 'config', 'claude-prompts', 'theory', 'listening'];
   const results = await Promise.allSettled(names.map(read));
-  const [cards, readings, speaking, writing, config, prompts] = results.map((r) => {
+  const [cards, readings, speaking, writing, config, prompts, theory, listening] = results.map((r) => {
     if (r.status === 'rejected') { problems.push(r.reason.message); return null; }
     return r.value;
   });
@@ -56,6 +57,14 @@ export async function loadContent() {
   }
   if (speaking) bank.speaking = keepValid(speaking, 'speaking', (s) => s.title && s.situation && Array.isArray(s.tasks) && CARD_TOPICS.includes(s.category));
   if (writing) bank.writing = keepValid(writing, 'writing', (w) => w.title && w.brief && FORMAT_LABEL[w.format] && w.min > 0 && w.max >= w.min);
+  if (theory) {
+    bank.theory = keepValid(theory, 'theory', (t) => t.title && BRANCHES.includes(t.branch) && ['points', 'mistakes', 'phrases', 'quiz'].every((k) => Array.isArray(t[k]))
+      && t.quiz.every((q) => Array.isArray(q.options) && q.options.includes(q.answer)));
+  }
+  if (listening) {
+    bank.resources = keepValid(listening.resources, 'listening', (r) => r.title && /^https:\/\//.test(r.url));
+    bank.missions = keepValid(listening.missions, 'listening', (m) => m.title && Array.isArray(m.steps));
+  }
 }
 
 export const allCards = () => [...bank.cards, ...getState().userCards];
@@ -70,4 +79,24 @@ export function suggestCards(topic) {
   const link = shuffled.filter((c) => c.category === 'exigente' && !main.includes(c)).slice(0, 1);
   const rest = shuffled.filter((c) => !main.includes(c) && !link.includes(c));
   return [...main, ...link, ...rest].slice(0, 3);
+}
+
+export const lessonById = (id) => bank.theory.find((t) => t.id === id);
+/** Minutos aproximados de lectura de una lección, incluido su test. */
+export function lessonMinutes(t) {
+  const text = [t.intro, ...t.points.map((p) => p.title + ' ' + p.text), ...t.mistakes.map((m) => `${m.wrong} ${m.right} ${m.why}`), ...t.phrases.map((p) => `${p.en} ${p.es}`)].join(' ');
+  return Math.max(2, Math.round(text.split(/\s+/).length / 110) + 1);
+}
+
+/** Cuánto has usado de cada banco: { nombre: [hecho, total] }. */
+export function usage() {
+  const s = getState();
+  const seen = (list, ids) => [list.filter((x) => ids.has(x.id)).length, list.length];
+  return {
+    Teoría: seen(bank.theory, new Set(Object.keys(s.theory))),
+    Vocabulario: seen(activeCards(), new Set(Object.keys(s.srs))),
+    Lecturas: seen(allReadings(), new Set(s.sessions.map((x) => x.readingId))),
+    Speaking: seen(bank.speaking, new Set(s.sessions.map((x) => x.challengeId))),
+    Writing: seen(bank.writing, new Set(s.writings.filter((w) => w.status === 'entregado').map((w) => w.taskId))),
+  };
 }

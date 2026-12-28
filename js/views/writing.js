@@ -2,23 +2,26 @@ import { h, go, refresh, toast, chips, pageHead, copyText, href, field, onLeave 
 import { getState, update, uid } from '../store.js';
 import { today } from '../dates.js';
 import { bank, FORMAT_LABEL, TOPIC_LABEL } from '../content.js';
-import { blockBar, expressionWidget, historyItem, optionalTimer } from '../widgets.js';
+import { blockBar, expressionWidget, historyItem, optionalTimer, lessonBar, currentFocus } from '../widgets.js';
 import { writingPrompt, wordCount } from '../prompts.js';
 
 const taskOf = (w) => bank.writing.find((t) => t.id === w.taskId);
 
 function listView(params) {
   const { cat = '', format = '' } = params;
+  const focus = currentFocus('writing', params);
   const list = getState().writings;
   const items = bank.writing.filter((t) => (!cat || t.topic === cat) && (!format || t.format === format));
   const times = (t) => list.filter((w) => w.taskId === t.id && w.status === 'entregado').length;
   return h('div', null,
     pageHead('Writing Lab', 'Tres formatos: registro, informe y opinión'),
+    lessonBar('writing', params.block),
     chips([['', 'Todas'], ['futbol', TOPIC_LABEL.futbol], ['cotidiano', TOPIC_LABEL.cotidiano], ['exigente', TOPIC_LABEL.exigente]], cat, (v) => go('writing', { ...params, cat: v }), 'Temática'),
     chips([['', 'Todos los formatos'], ...Object.entries(FORMAT_LABEL)], format, (v) => go('writing', { ...params, format: v }), 'Formato'),
-    items.length ? h('ul', { class: 'cards' }, items.sort((a, b) => times(a) - times(b)).map((t) => h('li', { class: 'panel' },
+    items.length ? h('ul', { class: 'cards' }, items.sort((a, b) => times(a) - times(b) || (b.format === focus) - (a.format === focus)).map((t) => h('li', { class: 'panel' },
       h('h3', { class: 'en', lang: 'en' }, t.title),
       h('p', { class: 'hint' }, `${FORMAT_LABEL[t.format]} · ${TOPIC_LABEL[t.topic]} · ${t.min}–${t.max} palabras${times(t) ? ' · ya entregada' : ''}`),
+      t.format === focus && !times(t) && h('p', { class: 'ok hint' }, 'Practica la teoría de este bloque'),
       h('p', { class: 'en', lang: 'en' }, t.brief),
       h('a', { class: 'btn primary small', href: href('writing', { task: t.id, block: params.block }) }, 'Escribir')))) : h('p', { class: 'muted' }, 'No hay tareas con esos filtros.'),
     h('h2', null, 'Borradores y entregas'),

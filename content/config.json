@@ -1,7 +1,12 @@
 {
   "defaults": {
     "hours": 5,
-    "days": [0, 1, 3, 5],
+    "days": [
+      0,
+      1,
+      3,
+      5
+    ],
     "footballPct": 60,
     "newPerDay": 10,
     "voice": "en-GB",
@@ -10,11 +15,48 @@
   "checkpoint": {
     "target": "2027-05-31",
     "criteria": [
-      {"id": "listening", "title": "Listening sin subtítulos", "help": "Sigo un podcast o una charla sobre un tema conocido, sin subtítulos, y puedo resumirlo después."},
-      {"id": "defensa", "title": "Defensa oral de un caso (2–3 min)", "help": "Expongo una postura, la argumento y contesto a una objeción sin quedarme en blanco."},
-      {"id": "imprevisto", "title": "Situación cotidiana o imprevista", "help": "Resuelvo un imprevisto sin traducir mentalmente frase a frase."},
-      {"id": "redaccion", "title": "Redacción formal clara", "help": "Escribo un correo o informe formal que se entiende a la primera y con el registro adecuado."},
-      {"id": "vocabulario", "title": "Uso activo de vocabulario y conectores", "help": "Uso expresiones de mi mazo al hablar y escribir, no solo las reconozco."}
+      {
+        "id": "listening",
+        "title": "Listening sin subtítulos",
+        "help": "Sigo un podcast o una charla sobre un tema conocido, sin subtítulos, y puedo resumirlo después."
+      },
+      {
+        "id": "defensa",
+        "title": "Defensa oral de un caso (2–3 min)",
+        "help": "Expongo una postura, la argumento y contesto a una objeción sin quedarme en blanco."
+      },
+      {
+        "id": "imprevisto",
+        "title": "Situación cotidiana o imprevista",
+        "help": "Resuelvo un imprevisto sin traducir mentalmente frase a frase."
+      },
+      {
+        "id": "redaccion",
+        "title": "Redacción formal clara",
+        "help": "Escribo un correo o informe formal que se entiende a la primera y con el registro adecuado."
+      },
+      {
+        "id": "vocabulario",
+        "title": "Uso activo de vocabulario y conectores",
+        "help": "Uso expresiones de mi mazo al hablar y escribir, no solo las reconozco."
+      }
     ]
-  }
+  },
+  "variations": [
+    "Don't use the words 'think' or 'important'.",
+    "Speak as if the other person were ten years old.",
+    "Use at least three questions in your answer.",
+    "Start with the conclusion and explain it afterwards.",
+    "Include a short personal anecdote.",
+    "Speak more slowly than usual and pause on purpose three times.",
+    "Use at least two conditionals (if…).",
+    "Be much more formal than you normally would.",
+    "Be very informal, as if speaking to an old friend.",
+    "Argue the opposite of what you said last time.",
+    "Do it in half the time, without losing any key idea.",
+    "Use one comparison or metaphor.",
+    "Admit one weakness in your own position.",
+    "Finish with a sentence that people would remember.",
+    "Repeat the other person's point in your own words before answering."
+  ]
 }

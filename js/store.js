@@ -9,7 +9,7 @@ export const VERSION = 1;
 const blank = () => ({
   app: 'english-lab', version: VERSION, configured: false, settings: {}, plans: {},
   srs: {}, userCards: [], hidden: [], srsDaily: { date: null, count: 0 },
-  userReadings: [], sessions: [], writings: [], listening: [], checkpoints: {},
+  userReadings: [], sessions: [], writings: [], listening: [], checkpoints: {}, theory: {},
   lastBackup: null, startedAt: null,
 });
 
@@ -58,6 +58,7 @@ export function normaliseState(raw) {
   check(out.writings.every((w) => isObj(w) && str(w.id) && str(w.text) && isISO(w.date)), 'writings');
   check(out.listening.every((l) => isObj(l) && str(l.id) && isISO(l.date) && num(l.minutes, 1, 1440)), 'listening');
   check(Object.values(out.checkpoints).every((c) => isObj(c) && isObj(c.scores)), 'checkpoints');
+  check(Object.values(out.theory).every(isISO), 'theory');
   out.version = VERSION;
   return out;
 }

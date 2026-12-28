@@ -256,3 +256,27 @@ export function streak(plans, logs, todayIso) {
   }
   return count;
 }
+
+/**
+ * Asigna a cada bloque pendiente una lección de teoría de su rama y temática. Prioriza las no leídas,
+ * no repite dentro de la semana si puede y, cuando están todas leídas, vuelve a las más antiguas.
+ */
+export function assignLessons(original, lessons, read) {
+  const plan = structuredClone(original);
+  const ids = new Set(lessons.map((l) => l.id));
+  const used = new Set(plan.blocks.map((b) => b.lesson).filter((id) => ids.has(id)));
+  const open = plan.blocks.filter((b) => b.status === 'pending' && !ids.has(b.lesson)).sort((a, b) => a.day - b.day);
+  for (const block of open) {
+    const own = lessons.filter((l) => l.branch === block.branch);
+    const near = own.filter((l) => l.topic === block.topic || l.topic === 'general');
+    const rank = (l) => [used.has(l.id) ? 1 : 0, read[l.id] || '', l.topic === block.topic ? 0 : 1];
+    const best = (near.length ? near : own).map((l) => ({ l, r: rank(l) })).sort((a, b) => {
+      for (let i = 0; i < 3; i++) if (a.r[i] !== b.r[i]) return a.r[i] < b.r[i] ? -1 : 1;
+      return 0;
+    })[0];
+    if (!best) continue;
+    block.lesson = best.l.id;
+    used.add(best.l.id);
+  }
+  return plan;
+}

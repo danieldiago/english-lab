@@ -2,7 +2,7 @@ import { h, go, refresh, toast, chips, pageHead, field, select, openDialog, conf
 import { getState, update, uid } from '../store.js';
 import { today } from '../dates.js';
 import { allReadings, bank, TOPIC_LABEL } from '../content.js';
-import { blockBar, cardDialog, voicePanel, transcriptBox, historyItem, optionalTimer } from '../widgets.js';
+import { blockBar, cardDialog, voicePanel, transcriptBox, historyItem, optionalTimer, lessonBar } from '../widgets.js';
 import { readingPrompt, wordCount } from '../prompts.js';
 
 const length = (r) => wordCount(r.text.join(' '));
@@ -37,6 +37,7 @@ function listView(params) {
   const items = allReadings().filter((r) => !cat || r.topic === cat).sort((a, b) => times(a.id) - times(b.id));
   return h('div', null,
     pageHead('Lectura y defensa oral', 'Lee un caso, resúmelo en 2 minutos y defiende tu postura', h('button', { class: 'btn', onclick: pasteDialog }, '+ Pegar un texto')),
+    lessonBar('reading', params.block),
     chips([['', 'Todos'], ['futbol', TOPIC_LABEL.futbol], ['exigente', TOPIC_LABEL.exigente], ['cotidiano', TOPIC_LABEL.cotidiano]], cat, (v) => go('reading', { ...params, cat: v }), 'Temática'),
     items.length ? h('ul', { class: 'cards' }, items.map((r) => h('li', { class: 'panel' },
       h('h3', { class: 'en', lang: 'en' }, r.title),
@@ -81,7 +82,10 @@ function readSelection() {
 }
 
 function sessionView(reading, params) {
-  const pool = reading.objections?.length ? reading.objections : bank.genericObjections;
+  const past = getState().sessions.filter((x) => x.readingId === reading.id).map((x) => x.objection);
+  const all = [...(reading.objections || []), ...bank.genericObjections];
+  const unused = all.filter((o) => !past.includes(o));
+  const pool = unused.length ? unused.slice(0, 2) : all;
   const s = { summary: '', summarySeconds: 0, defence: '', defenceSeconds: 0, objection: pool[Math.floor(Math.random() * pool.length)] };
   let saved = null, summaryResult = null, defenceResult = null;
   const steps = h('ol', { class: 'steps' }, ['Leer', 'Resumir y defender', 'Corregir'].map((t) => h('li', null, t)));

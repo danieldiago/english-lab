@@ -1,0 +1,169 @@
+{
+  "resources": [
+    {
+      "id": "l01",
+      "title": "6 Minute English (BBC Learning English)",
+      "topic": "general",
+      "level": "B1–B2",
+      "minutes": 7,
+      "url": "https://www.bbc.co.uk/learningenglish",
+      "why": "Episodios cortos con transcripción, ficha y test. Buen calentamiento o para días con poco tiempo."
+    },
+    {
+      "id": "l02",
+      "title": "LearnEnglish: B2 listening (British Council)",
+      "topic": "general",
+      "level": "B2",
+      "minutes": 20,
+      "url": "https://learnenglish.britishcouncil.org/free-resources/listening/b2",
+      "why": "Entrevistas, presentaciones y charlas con ejercicios antes y después."
+    },
+    {
+      "id": "l03",
+      "title": "LearnEnglish: C1 listening (British Council)",
+      "topic": "general",
+      "level": "C1",
+      "minutes": 25,
+      "url": "https://learnenglish.britishcouncil.org/free-resources/listening/c1",
+      "why": "Entrevistas de trabajo, clases y reuniones: lo más parecido al máster."
+    },
+    {
+      "id": "l04",
+      "title": "Audio zone (British Council)",
+      "topic": "general",
+      "level": "B2–C1",
+      "minutes": 15,
+      "url": "https://learnenglish.britishcouncil.org/free-resources/general/audio-zone",
+      "why": "Personas de distintos países hablando con naturalidad. Sirve para acostumbrarte a los acentos."
+    },
+    {
+      "id": "l05",
+      "title": "The benefits of sport (British Council)",
+      "topic": "futbol",
+      "level": "C1",
+      "minutes": 15,
+      "url": "https://learnenglishteens.britishcouncil.org/skills/listening/c1-listening/benefits-sport",
+      "why": "Debate de clase sobre deporte individual y de equipo, con ejercicios."
+    },
+    {
+      "id": "l06",
+      "title": "The Price of Football",
+      "topic": "futbol",
+      "level": "C1",
+      "minutes": 45,
+      "url": "https://www.priceoffootball.com",
+      "why": "Finanzas del fútbol explicadas por el profesor universitario Kieran Maguire y el cómico Kevin Day. El más útil para tu máster."
+    },
+    {
+      "id": "l07",
+      "title": "Football Weekly (The Guardian)",
+      "topic": "futbol",
+      "level": "C1",
+      "minutes": 45,
+      "url": "https://podcasts.apple.com/podcast/188674007",
+      "why": "Tertulia rápida, con humor y varias voces a la vez. Difícil: empieza con tramos de 10 minutos."
+    }
+  ],
+  "missions": [
+    {
+      "id": "m01",
+      "title": "La idea y tres pruebas",
+      "minutes": 20,
+      "steps": [
+        "Escucha una vez sin parar y sin subtítulos.",
+        "Escribe la idea principal en una frase, en inglés.",
+        "Escucha de nuevo y apunta tres datos o ejemplos que la apoyen."
+      ]
+    },
+    {
+      "id": "m02",
+      "title": "Dictado de 60 segundos",
+      "minutes": 15,
+      "steps": [
+        "Elige un minuto con transcripción.",
+        "Escríbelo entero, parando lo que necesites.",
+        "Compara y rodea lo que no oíste. Suelen ser palabras cortas y enlazadas, no palabras raras."
+      ]
+    },
+    {
+      "id": "m03",
+      "title": "Shadowing",
+      "minutes": 15,
+      "steps": [
+        "Elige 30 segundos de un hablante que te guste.",
+        "Repite a la vez que él, imitando ritmo y entonación.",
+        "Hazlo cinco veces y grábate en la última."
+      ]
+    },
+    {
+      "id": "m04",
+      "title": "Caza de conectores",
+      "minutes": 20,
+      "steps": [
+        "Escucha una opinión o un debate.",
+        "Apunta cada expresión que use para contrastar, matizar o cambiar de tema.",
+        "Guarda dos en tu mazo."
+      ]
+    },
+    {
+      "id": "m05",
+      "title": "Cuéntaselo a alguien",
+      "minutes": 25,
+      "steps": [
+        "Escucha un episodio o un tramo de 10 minutos.",
+        "Cierra todo y explícalo en voz alta durante 90 segundos.",
+        "Vuelve a escuchar y comprueba qué te dejaste."
+      ]
+    },
+    {
+      "id": "m06",
+      "title": "Predice y comprueba",
+      "minutes": 20,
+      "steps": [
+        "Lee solo el título y escribe cinco palabras que esperas oír.",
+        "Escucha y marca las que aparecen.",
+        "Apunta una idea que no esperabas."
+      ]
+    },
+    {
+      "id": "m07",
+      "title": "¿Quién defiende qué?",
+      "minutes": 25,
+      "steps": [
+        "Elige un programa con dos o más voces.",
+        "Haz una columna por persona con su postura.",
+        "Decide quién argumenta mejor y di por qué en tres frases."
+      ]
+    },
+    {
+      "id": "m08",
+      "title": "De más ayuda a menos",
+      "minutes": 20,
+      "steps": [
+        "Escucha cinco minutos con transcripción o subtítulos en inglés.",
+        "Repite esos cinco minutos sin ayuda.",
+        "Sigue cinco minutos más, ya sin ayuda."
+      ]
+    },
+    {
+      "id": "m09",
+      "title": "Toma de apuntes de máster",
+      "minutes": 30,
+      "steps": [
+        "Escucha 15 minutos como si fuera una clase.",
+        "Apunta solo ideas, cifras y ejemplos, con abreviaturas.",
+        "Escribe un resumen de cinco líneas usando solo tus apuntes."
+      ]
+    },
+    {
+      "id": "m10",
+      "title": "Partido en inglés",
+      "minutes": 30,
+      "steps": [
+        "Pon 15 minutos de un partido o resumen con comentario en inglés.",
+        "Apunta cinco verbos o expresiones de juego.",
+        "Narra tú una jugada usando al menos tres."
+      ]
+    }
+  ]
+}

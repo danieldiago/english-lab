@@ -35,6 +35,8 @@ Edita los archivos de `content/` con cualquier editor de texto y recarga la pág
 |---|---|---|
 | `flashcards.json` | Mazo inicial | `category`: futbol, cotidiano o exigente. El hueco va entre `{{ }}` en `example`. |
 | `readings.json` | Textos y objeciones | `text` es una lista de párrafos. |
+| `theory.json` | Lecciones de teoría | `focus` une la lección con las tarjetas, retos o tareas del mismo tema. |
+| `listening.json` | Recursos y tareas de escucha | Solo enlaces `https` comprobados. |
 | `speaking.json` | Retos | `twist` es el imprevisto que aparece a mitad de respuesta. |
 | `writing.json` | Tareas | `format`: registro, informe u opinion. |
 | `claude-prompts.json` | Plantillas de corrección | No cambies los nombres entre `{{ }}`. |
@@ -52,6 +54,8 @@ La forma más rápida de ampliar el mazo: los prompts de corrección le piden a 
 3. Cada rama se parte en bloques de 15 a 45 min. Preferidos: vocabulario 15, speaking 20, el resto 30.
 4. Temática: se acumula el % de fútbol bloque a bloque y se asigna fútbol cuando toca. El desvío máximo es de 22,5 min. El resto alterna cotidiano y exigente (reading usa exigente; listening, general).
 5. Días: del bloque más largo al más corto, cada uno va al día con menor `minutos del día + 60 × bloques de esa rama ese día`.
+
+**Teoría de cada bloque:** cada bloque recibe una lección de su misma rama y temática. Van primero las no leídas, sin repetir en la semana; cuando están todas leídas, vuelven las más antiguas. El `focus` de la lección decide qué tarjetas nuevas, retos y tareas salen primero.
 
 **Reajustar semana**
 1. Lo hecho y lo que ya tenía día futuro no se tocan.
@@ -72,6 +76,10 @@ Variante de SM-2. Primeros pasos con Good: 1 día, 6 días y después intervalo 
 - La transcripción suele omitir muletillas y puntuación, y no mide la pronunciación. Escucha tu audio al terminar: no se guarda.
 - La detección de expresiones usadas busca coincidencias de texto. Si no reconoce una, márcala a mano.
 - El checkpoint es una regla propia para orientarte, no una prueba oficial de nivel.
+
+## Cuando se acabe el contenido
+
+Nada se queda en blanco: las tarjetas siguen su repaso, los retos ya hechos vuelven con una regla nueva y las lecturas, con otra objeción. En Ajustes ves cuánto has usado de cada banco y un botón que copia la petición de contenido nuevo para pegarla en Claude.
 
 ## Tests
 

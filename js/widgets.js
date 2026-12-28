@@ -3,7 +3,7 @@ import { h, onLeave, toast, openDialog, copyText, confirmDialog, field, select, 
 import { getState, update, uid, exportText, importText } from './store.js';
 import { today, mondayOf, formatDate, DAY_SHORT } from './dates.js';
 import { BRANCH_LABEL } from './planner.js';
-import { TOPIC_LABEL, CARD_TYPES, REGISTERS, CARD_TOPICS, suggestCards, allCards, cardProblem } from './content.js';
+import { TOPIC_LABEL, CARD_TYPES, REGISTERS, CARD_TOPICS, suggestCards, allCards, cardProblem, lessonById, lessonMinutes } from './content.js';
 import { makeCloze, detectUse } from './srs.js';
 import { createTranscriber, createRecorder, openMic, closeMic, speechSupported, canRecordAudio } from './speech.js';
 import { wordCount, pace } from './prompts.js';
@@ -171,6 +171,25 @@ export function expressionWidget(topic, initial = null, onChange = () => {}) {
     used: () => cards.map((c) => c.expression).filter((e) => used.has(e)),
     lock: () => swap.remove(),
   };
+}
+
+/** Lección que toca en una rama: la del bloque abierto o la del primer bloque pendiente de la semana. */
+export function currentLesson(branch, blockId) {
+  const plan = getState().plans[mondayOf(today())];
+  if (!plan) return null;
+  const own = plan.blocks.filter((b) => b.branch === branch && b.lesson);
+  const block = own.find((b) => b.id === blockId) || own.filter((b) => b.status === 'pending').sort((a, b) => a.day - b.day)[0];
+  return block ? { lesson: lessonById(block.lesson), block } : null;
+}
+/** Tema que deben priorizar los ejercicios: el pedido en la dirección o el de la teoría que toca. */
+export const currentFocus = (branch, params) => params.focus || currentLesson(branch, params.block)?.lesson?.focus || '';
+
+export function lessonBar(branch, blockId) {
+  const now = currentLesson(branch, blockId);
+  if (!now?.lesson) return '';
+  const done = getState().theory[now.lesson.id];
+  return h('a', { class: 'lesson-bar', href: href('teoria', { id: now.lesson.id, block: now.block.id }) },
+    h('span', { class: 'hint' }, done ? 'Teoría de este bloque (leída)' : `Teoría de este bloque · ${lessonMinutes(now.lesson)} min`), h('strong', null, now.lesson.title));
 }
 
 /** Barra para descontar el trabajo de un bloque del plan, se haya llegado desde "Empezar" o no. */

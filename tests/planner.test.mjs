@@ -1,7 +1,8 @@
 // Ejecutar con: node --test tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BRANCHES, allocate, splitBlocks, generateWeek, readjust, closeWeek, creditListening, balance, streak } from '../js/planner.js';
+import { readFileSync } from 'node:fs';
+import { BRANCHES, allocate, splitBlocks, generateWeek, readjust, closeWeek, creditListening, balance, streak, assignLessons } from '../js/planner.js';
 import { addDays, mondayOf, weekdayIndex, monthsBetween } from '../js/dates.js';
 
 const W = '2027-01-04';
@@ -116,4 +117,32 @@ test('listening: descuenta, es parcial y se deshace al borrar', () => {
   assert.equal(balance(a, [log(40, 'futbol')]).find((x) => x.branch === 'listening').done, 40);
   assert.ok(L(creditListening(a, [])).every((b) => b.status === 'pending' && b.credit === 0));
   assert.ok(L(creditListening(p, [{ ...log(300, 'futbol'), date: addDays(W, 8) }])).every((b) => b.status === 'pending'));
+});
+
+test('teoría: cada bloque recibe una lección de su rama y temática, sin repetir y estable', () => {
+  const lessons = JSON.parse(readFileSync(new URL('../content/theory.json', import.meta.url)));
+  const byId = Object.fromEntries(lessons.map((l) => [l.id, l]));
+  const p = assignLessons(generateWeek(cfg(), W, W), lessons, {});
+  for (const b of p.blocks) {
+    assert.equal(byId[b.lesson].branch, b.branch);
+    assert.ok([b.topic, 'general'].includes(byId[b.lesson].topic));
+  }
+  assert.equal(new Set(p.blocks.map((b) => b.lesson)).size, p.blocks.length);
+  assert.deepEqual(assignLessons(p, lessons, { 't-finance': W }), p);
+  // Leer lo de esta semana trae lecciones nuevas la siguiente mientras queden
+  const read = Object.fromEntries(p.blocks.map((b) => [b.lesson, W]));
+  const next = assignLessons(generateWeek(cfg(), addDays(W, 7), addDays(W, 7)), lessons, read);
+  assert.ok(next.blocks.filter((b) => b.branch === 'vocab').every((b) => !read[b.lesson]));
+});
+
+test('contenido: ids únicos, huecos marcados y cada tema de teoría tiene ejercicios', () => {
+  const read = (f) => JSON.parse(readFileSync(new URL(`../content/${f}.json`, import.meta.url)));
+  const cards = read('flashcards'), speaking = read('speaking'), writing = read('writing'), theory = read('theory');
+  for (const list of [cards, speaking, writing, theory, read('readings').items]) assert.equal(new Set(list.map((x) => x.id)).size, list.length);
+  assert.ok(cards.every((c) => /\{\{[^{}]+\}\}/.test(c.example) && c.definition));
+  assert.equal(new Set(cards.map((c) => c.expression.toLowerCase())).size, cards.length);
+  for (const t of theory.filter((x) => x.focus)) {
+    const pool = { vocab: cards, speaking, writing: writing.map((w) => ({ focus: w.format })) }[t.branch];
+    assert.ok(pool.some((x) => x.focus === t.focus), t.id);
+  }
 });

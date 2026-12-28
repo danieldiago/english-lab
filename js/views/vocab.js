@@ -3,7 +3,7 @@ import { getState, update, uid } from '../store.js';
 import { today } from '../dates.js';
 import { activeCards, allCards, cardProblem, TOPIC_LABEL, CARD_TYPES, REGISTERS } from '../content.js';
 import { GRADES, intervals, intervalLabel, isDue, isMature, newCard, normalise, review, splitCloze } from '../srs.js';
-import { blockBar, cardDialog } from '../widgets.js';
+import { blockBar, cardDialog, currentFocus, lessonBar } from '../widgets.js';
 import { speak } from '../speech.js';
 
 const GRADE_LABEL = { again: 'Again', hard: 'Hard', good: 'Good', easy: 'Easy' };
@@ -12,18 +12,19 @@ const CATS = [['', 'Todas'], ['futbol', TOPIC_LABEL.futbol], ['cotidiano', TOPIC
 const inCat = (c, cat) => !cat || (cat === 'vida' ? c.category !== 'futbol' : c.category === cat);
 const newLeft = () => {
   const s = getState();
-  return Math.max(0, s.settings.newPerDay - (s.srsDaily.date === today() ? s.srsDaily.count : 0));
+  const daily = s.srsDaily.date === today() ? s.srsDaily : { count: 0 };
+  return Math.max(0, s.settings.newPerDay + (daily.extra || 0) - daily.count);
 };
 function counts(filter) {
   const { srs } = getState();
   const cards = activeCards().filter(filter);
   return { due: cards.filter((c) => isDue(srs[c.id], today())).length, fresh: cards.filter((c) => !srs[c.id]).length, total: cards.length };
 }
-function buildQueue(cat) {
+function buildQueue(cat, focus) {
   const { srs } = getState();
   const cards = activeCards().filter((c) => inCat(c, cat));
   const due = cards.filter((c) => isDue(srs[c.id], today())).sort((a, b) => (srs[a.id].due < srs[b.id].due ? -1 : 1));
-  const fresh = cards.filter((c) => !srs[c.id]).map((c) => ({ c, r: Math.random() })).sort((a, b) => a.r - b.r).map((x) => x.c).slice(0, newLeft());
+  const fresh = cards.filter((c) => !srs[c.id]).map((c) => ({ c, r: Math.random() + (focus && c.focus !== focus ? 1 : 0) })).sort((a, b) => a.r - b.r).map((x) => x.c).slice(0, newLeft());
   return [...due, ...fresh].map((c) => c.id);
 }
 
@@ -67,7 +68,8 @@ function pasteDialog() {
 
 function reviewTab(params) {
   const cat = params.cat === 'vida' || CATS.some(([v]) => v === params.cat) ? params.cat : '';
-  let queue = buildQueue(cat);
+  const focus = currentFocus('vocab', params);
+  let queue = buildQueue(cat, focus);
   let answered = 0, shown = false;
   const stage = h('div');
   const lang = getState().settings.voice || 'en-GB';
@@ -123,11 +125,16 @@ function reviewTab(params) {
   }
   function drawEnd() {
     actions = {};
-    const rest = cat ? buildQueue('') : [];
+    const rest = cat ? buildQueue('', focus) : [];
+    const fresh = counts((c) => inCat(c, cat)).fresh;
     stage.replaceChildren(h('section', { class: 'panel' },
       h('h2', null, answered ? `Listo: ${plural(answered, 'respuesta', 'respuestas')}` : 'No hay nada pendiente aquí'),
       h('p', { class: 'muted' }, rest.length ? `Quedan ${plural(rest.length, 'tarjeta', 'tarjetas')} en otras categorías.`
-        : newLeft() === 0 ? 'Has llegado al límite de tarjetas nuevas de hoy. Puedes cambiarlo en Ajustes.' : 'Vuelve mañana, o añade expresiones nuevas al mazo.'),
+        : fresh ? `Has llegado a tus tarjetas nuevas de hoy. Aún te quedan ${fresh} sin ver aquí. Recuerda que cada tarjeta nueva trae repasos los próximos días.` : 'Has visto todas las tarjetas de esta categoría. En Ajustes puedes pedir contenido nuevo.'),
+      !rest.length && fresh > 0 && h('button', { class: 'btn primary', onclick: () => {
+        update((s) => { if (s.srsDaily.date !== today()) s.srsDaily = { date: today(), count: 0 }; s.srsDaily.extra = (s.srsDaily.extra || 0) + 10; });
+        queue = buildQueue(cat, focus); draw();
+      } }, 'Estudiar 10 nuevas más'),
       rest.length > 0 && h('button', { class: 'btn primary', onclick: () => go('vocab', { block: params.block }) }, 'Seguir con las demás')));
   }
   const keys = (e) => {
@@ -145,7 +152,7 @@ function reviewTab(params) {
       h('strong', null, title), h('span', { class: 'hint' }, sub), h('span', null, `${c.due} para repasar · ${c.fresh} sin ver · ${c.total} en total`));
   };
   draw();
-  return h('div', null,
+  return h('div', null, lessonBar('vocab', params.block),
     h('div', { class: 'lanes' },
       lane('Carril fútbol', 'Fútbol y negocio', 'futbol'),
       lane('Carril vida real', 'Cotidiano, debate y conectores', 'vida')),

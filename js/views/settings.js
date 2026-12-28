@@ -1,12 +1,18 @@
-import { h, go, refresh, toast, pageHead, field, select, hours, confirmDialog } from '../ui.js';
+import { h, go, refresh, toast, pageHead, field, select, hours, confirmDialog, copyText } from '../ui.js';
 import { getState, update, hasSafetyCopy, restoreSafetyCopy } from '../store.js';
 import { today, mondayOf, addDays, DAY_NAMES, formatDate } from '../dates.js';
 import { generateWeek, creditListening, BRANCHES, BRANCH_LABEL } from '../planner.js';
-import { bank } from '../content.js';
+import { bank, usage } from '../content.js';
 import { exportBackup, importBackup } from '../widgets.js';
 import { speechSupported } from '../speech.js';
 import { APP_VERSION } from '../version.js';
 import { updatesAvailable, checkNow } from '../updates.js';
+
+/** Mensaje para pegar en el proyecto de Claude: dice qué está agotándose y qué no hay que repetir. */
+function moreContentPrompt() {
+  const rows = Object.entries(usage()).map(([k, [n, total]]) => `- ${k}: ${n} de ${total}`);
+  return `Añade contenido nuevo a English Lab (repositorio danieldiago/english-lab) y publícalo como actualización.\n\nLo que llevo hecho:\n${rows.join('\n')}\n\nAmplía sobre todo lo que más he gastado. No repitas nada de lo que ya hay en content/, mantén el formato de los archivos y añade teoría para los temas nuevos.`;
+}
 
 export default function settingsView() {
   const st = getState();
@@ -64,6 +70,10 @@ export default function settingsView() {
         field('Respuesta de speaking', select([['90', '90 segundos'], ['120', '120 segundos']], String(cfg.speakSeconds), (v) => { cfg.speakSeconds = Number(v); }))),
       h('button', { class: 'btn primary' }, first ? 'Crear mi plan' : 'Guardar')),
     !speechSupported() && h('p', { class: 'notice warn' }, 'Este navegador no permite transcribir voz. Para los módulos orales, abre la app en Chrome.'),
+    !first && h('section', { class: 'panel' }, h('h2', null, 'Contenido'),
+      h('p', { class: 'muted' }, 'Lo que ya has trabajado de cada banco. Cuando algo se acabe, pide más: te llegará como actualización.'),
+      h('dl', { class: 'stats' }, Object.entries(usage()).map(([k, [n, total]]) => h('div', null, h('dt', null, k), h('dd', null, `${n} de ${total}`)))),
+      h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => copyText(moreContentPrompt()) }, 'Copiar petición de contenido nuevo'))),
     h('section', { class: 'panel' }, h('h2', null, 'Tus datos'),
       h('p', null, 'Todo se guarda solo en este dispositivo y navegador: el móvil y el ordenador no comparten el progreso. Si borras los datos de Chrome, se pierde: exporta un backup cada semana.'),
       h('p', { class: 'hint' }, st.lastBackup ? `Último backup: ${formatDate(st.lastBackup, { day: 'numeric', month: 'long', year: 'numeric' })}` : 'Aún no has exportado ningún backup.'),

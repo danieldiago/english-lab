@@ -183,3 +183,22 @@ dialog > div:last-child { display: grid; gap: 16px; }
   .criteria { grid-template-columns: 1fr; }
   .grade { flex: 1 1 40%; }
 }
+
+/* Teoría */
+.lesson { max-width: 820px; } .lesson > section:not(.panel) { display: grid; gap: 18px; }
+.lead { font-size: 1.15rem; line-height: 1.5; max-width: 62ch; }
+.point { display: grid; gap: 4px; max-width: 68ch; } .point h2 { font-size: 1.05rem; }
+.mistakes, .phrases, .lesson-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.mistakes li { display: grid; gap: 2px; } .mistakes .ok { font-weight: 400; } .mistakes .hint { padding-left: 24px; }
+.mark { display: inline-block; width: 24px; font-family: var(--sans); font-size: .9rem; }
+.phrases li { display: flex; gap: 8px; align-items: flex-start; } .phrases .ghost { color: var(--accent); min-width: 34px; min-height: 34px; }
+.glossary { margin: 0; display: grid; gap: 10px; } .glossary dd { margin: 0; color: var(--muted); font-size: .92rem; }
+summary { cursor: pointer; }
+.quiz { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.btn.is-right { border-color: var(--accent); color: var(--accent); opacity: 1; font-weight: 650; } .btn.is-wrong { border-color: var(--bad); color: var(--bad); opacity: 1; }
+.lesson-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
+.lesson-bar { display: grid; gap: 2px; padding: 10px 14px; border-radius: 8px; background: var(--soft); color: var(--ink); text-decoration: none; }
+.lesson-bar:hover strong { text-decoration: underline; }
+.block-lesson { font-size: .84rem; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; } .grid2 > div { display: grid; gap: 6px; align-content: start; justify-items: start; }
+.steps-list { margin: 0; padding-left: 20px; display: grid; gap: 4px; }

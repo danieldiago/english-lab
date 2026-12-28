@@ -1,12 +1,13 @@
 // Arranque, navegación por #/ruta y marco general.
 import { h, runLeave, refresh, toast } from './ui.js';
 import { load, getState, update, onStoreProblem, reloadFromOtherTab } from './store.js';
-import { loadContent, problems } from './content.js';
+import { bank, loadContent, problems } from './content.js';
 import { today, mondayOf } from './dates.js';
-import { generateWeek, creditListening } from './planner.js';
+import { generateWeek, creditListening, assignLessons } from './planner.js';
 import { cardDialog, exportBackup, importBackup } from './widgets.js';
 import { startUpdates } from './updates.js';
 import planView from './views/plan.js';
+import theoryView from './views/theory.js';
 import vocabView from './views/vocab.js';
 import readingView from './views/reading.js';
 import speakingView from './views/speaking.js';
@@ -16,7 +17,7 @@ import checkpointView from './views/checkpoint.js';
 import settingsView from './views/settings.js';
 
 const ROUTES = {
-  plan: ['Plan', planView], vocab: ['Vocabulario', vocabView], reading: ['Lectura', readingView],
+  plan: ['Plan', planView], teoria: ['Teoría', theoryView], vocab: ['Vocabulario', vocabView], reading: ['Lectura', readingView],
   speaking: ['Speaking', speakingView], writing: ['Writing', writingView], listening: ['Listening', listeningView],
   checkpoint: ['Checkpoint', checkpointView], ajustes: ['Ajustes', settingsView],
 };
@@ -34,12 +35,18 @@ function nextTheme(btn) {
   btn.textContent = THEMES[t];
 }
 
-/** Crea el plan de la semana actual si aún no existe. */
+/** Crea el plan de la semana actual si aún no existe y da a cada bloque su lección de teoría. */
 function ensurePlan() {
   const s = getState();
   const week = mondayOf(today());
-  if (!s.configured || s.plans[week]) return;
-  update((st) => { st.plans[week] = creditListening(generateWeek(st.settings, week, today()), st.listening); });
+  if (!s.configured) return;
+  const ids = new Set(bank.theory.map((t) => t.id));
+  const ready = s.plans[week]?.blocks.every((b) => b.status !== 'pending' || ids.has(b.lesson));
+  if (ready || (s.plans[week] && !ids.size)) return;
+  update((st) => {
+    st.plans[week] ??= creditListening(generateWeek(st.settings, week, today()), st.listening);
+    st.plans[week] = assignLessons(st.plans[week], bank.theory, st.theory);
+  });
 }
 
 function parseRoute() {
