@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>English Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b50'/%3E%3Cpath d='M10 8h12v3.5h-8v2.8h7v3.4h-7v2.8h8V24H10z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#f5f6f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    try {
+      var t = localStorage.getItem('english-lab-tema');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) { /* se usa el tema del sistema */ }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div class="boot">
+      <h1>English Lab</h1>
+      <p>Cargando… Si esta pantalla no desaparece, has abierto <code>index.html</code> directamente. Ciérralo y usa <code>iniciar-windows.bat</code> (Windows) o <code>iniciar-mac-linux.command</code> (Mac y Linux).</p>
+    </div>
+  </div>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

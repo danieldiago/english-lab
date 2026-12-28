@@ -1,0 +1,81 @@
+{
+  "genericObjections": [
+    "Someone you respect says: \"That sounds good in theory, but it would never work in practice.\" Defend the main idea of the text, or explain why they are right.",
+    "What is the strongest argument against the author's position? State it fairly, and then answer it.",
+    "A sceptical colleague asks: \"So what? Why should anyone here care about this?\" Convince them.",
+    "Imagine you had to act on this text tomorrow. What would you do first, and what would you say to the person who loses out?"
+  ],
+  "items": [
+    {
+      "id": "r01",
+      "title": "The Sponsor in the Front Row",
+      "topic": "futbol",
+      "note": "Caso ficticio creado para practicar.",
+      "text": [
+        "Eastmoor Town is a third-tier club with a loyal following and an ageing stadium. For the past two seasons it has lost money, and the bank has made it clear that it will not extend the club's overdraft for a third time. The commercial director, Helen Marsh, has therefore spent most of the autumn looking for a new main sponsor.",
+        "Only one serious offer has arrived. An online betting company is willing to pay almost twice as much as the current shirt sponsor, a local building firm whose contract runs out in June. The deal would cover the whole of the academy's running costs and leave enough to repair the roof of the family stand. The company has also said it would not ask for its logo to appear on children's shirts.",
+        "The reaction inside the club has been divided. The chairman argues that turning the money down would be a luxury Eastmoor cannot afford. In his view, there is nothing noble about protecting your values if the result is closing the academy. The head of the community foundation takes the opposite line. Her team runs workshops in local schools, some of them about addiction, and she fears that teachers will quietly stop calling. \"We have spent ten years earning their trust,\" she told the board. \"You can't put that on a balance sheet, but you'll notice when it's gone.\"",
+        "The supporters' trust, meanwhile, has asked for a vote. The chairman is reluctant, partly because the company wants an answer within three weeks, and partly because he suspects that fans will reject the offer and then complain when the squad is weakened.",
+        "Marsh herself is torn. She has found two smaller companies that might, between them, match around seventy per cent of the betting offer, but neither has put anything in writing. Asking for more time could mean losing the only firm proposal on the table. Accepting it could shape how the town sees its club for a generation. The board meets on Thursday, and she has been asked to arrive with a single recommendation rather than a list of options."
+      ],
+      "objections": [
+        "The chairman interrupts you: \"Values don't pay wages. If we refuse this money and the academy closes, will you explain it to the parents?\" Defend your recommendation.",
+        "A board member says: \"Everyone else takes betting money, so our refusal changes nothing.\" How do you respond?"
+      ]
+    },
+    {
+      "id": "r02",
+      "title": "Three Pitches, Nine Teams",
+      "topic": "futbol",
+      "note": "Caso ficticio creado para practicar.",
+      "text": [
+        "When Daniel Okoro became football coordinator at Riverside Sports Club, he inherited a spreadsheet, three pitches and a great deal of resentment. The club has nine youth teams, and between five and nine in the evening there is simply not enough grass to go round.",
+        "Under the old system, the two teams in the highest divisions trained on a full pitch three times a week. Everyone else shared. The girls' under-14 side, formed only a year ago, was given a quarter of a pitch at half past eight, a slot nobody else wanted. Two of its players have already left, and their parents did not hide the reason.",
+        "Okoro has proposed a different approach. Every team would receive the same basic allocation: two sessions a week on half a pitch, with late slots rotating each month. Any remaining space would be shared out according to need, for instance before an important match, rather than according to division.",
+        "The coaches of the top two teams are furious. They point out that their results attract new members, whose fees keep the whole club running. Reduce their training time, they argue, and performance will drop, the best players will move to rival clubs, and everybody will end up worse off. One of them has hinted that he might leave too.",
+        "Others are quietly pleased but unwilling to say so in public. \"I agree with you,\" one coach told Okoro after a meeting, \"but I have to work with these people.\"",
+        "Okoro knows that he could impose the plan, since the board has given him the authority to do so. He also knows that a timetable is only as good as the willingness of nine coaches to respect it on a wet Tuesday in November. He is considering a trial period of three months, with clear criteria for judging whether it has worked. The difficulty is agreeing on what those criteria should be: league position, the number of players who stay, or simply how many complaints reach his inbox."
+      ],
+      "objections": [
+        "The coach of the top team tells you: \"Equal isn't the same as fair. My players have earned that pitch.\" Defend your decision without losing him.",
+        "A parent asks: \"Why should my daughter wait three months for a trial to finish?\" What do you say?"
+      ]
+    },
+    {
+      "id": "r03",
+      "title": "Should You Be Allowed to Ignore Your Boss?",
+      "topic": "exigente",
+      "note": "Artículo escrito para esta app. Datos legales comprobados en diciembre de 2026 (King & Spalding, NPR y Friedrich-Ebert-Stiftung).",
+      "text": [
+        "It is ten at night. Your phone lights up with a message from your manager: \"Quick question, no rush.\" You could leave it until morning. You probably won't.",
+        "Several countries have decided that this small moment deserves legal attention. A French law that took effect in 2017 obliged larger companies to negotiate with staff about when they could switch off. Spain recognised a right to digital disconnection in 2018, as part of its data protection law. In August 2024, Australia went further, giving most employees the right to refuse to read or answer work messages outside their hours, unless that refusal is unreasonable.",
+        "Supporters say that such laws correct an imbalance. In theory, anyone can ignore a late message. In practice, the person who always replies looks committed, and the person who doesn't looks difficult. A clear rule removes the need to be brave. It also forces companies to ask why so much seems urgent in the first place, when the honest answer is often poor planning.",
+        "Critics are not necessarily defenders of overwork. Some argue that a rigid rule sits badly with the flexibility many people now value. If you leave at four to collect your children, you may be perfectly happy to finish a report at nine. Others point to jobs in which the unexpected is part of the deal: nurses, journalists, or anyone who runs events at the weekend. For them, a right to disconnect can sound like a rule written by people with office jobs.",
+        "There is a more uncomfortable objection as well. A law can stop your manager from punishing you, but it cannot stop a colleague from answering, or prevent you from wondering whether that will be remembered when promotions are discussed. Culture tends to survive legislation.",
+        "Perhaps the real value of these laws lies less in the penalties they allow than in the conversation they make possible. It is easier to say \"let's agree on what counts as urgent\" when the law has already admitted that the question is a reasonable one."
+      ],
+      "objections": [
+        "Your future manager says: \"In football, things happen at weekends. If you want to disconnect, choose another industry.\" Respond politely but firmly.",
+        "A colleague argues: \"I like answering at night. Why should the law tell me how to work?\" What is your answer?"
+      ]
+    },
+    {
+      "id": "r04",
+      "title": "The Price of Studying in Someone Else's Language",
+      "topic": "exigente",
+      "note": "Artículo de opinión escrito para esta app.",
+      "text": [
+        "Choosing to take a master's degree in English when it is not your first language is usually presented as an obvious step up. The brochures mention international careers, diverse classmates and open doors. They rarely mention the seminar in which you have an excellent point to make, and the discussion has moved on before you have finished building the sentence.",
+        "That experience is more than a passing embarrassment. Studying in a second language means doing two jobs at once: following the ideas and following the words. Reading takes longer. Jokes arrive late. People who are quick and funny at home can come across as shy, and some begin to believe it.",
+        "Those who recommend the experience anyway do not deny any of this. Their argument is that the discomfort is the point. Nobody learns to negotiate, disagree or present in another language by waiting until they are ready. A classroom, where mistakes cost very little, is a far better place to struggle than a job interview or a meeting with a client.",
+        "Even so, there is a serious case for the other side. If your aim is to master a subject, it makes sense to study it in the language in which you think most precisely. Contacts matter too. Someone who intends to build a career at home may gain more from local professors, local placements and local alumni than from a more polished accent. English can be improved in other ways; a professional network is harder to rebuild.",
+        "What both sides sometimes forget is that the decision can be tested. You can record yourself defending an idea for three minutes and listen back honestly. You can watch a lecture without subtitles and write down what you understood. These small experiments will not tell you what to do, but they replace a vague fear, or a vague ambition, with something you can actually look at.",
+        "The worst reason to choose English is that it sounds impressive. The worst reason to avoid it is that it sounds frightening."
+      ],
+      "objections": [
+        "A friend says: \"You'll learn half as much and stress twice as much. Do it in Spanish.\" Defend your position, whichever it is.",
+        "An admissions interviewer asks: \"What makes you think your English is good enough for our seminars?\" Answer with evidence, not with adjectives."
+      ]
+    }
+  ]
+}
